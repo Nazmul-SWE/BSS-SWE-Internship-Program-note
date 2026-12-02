@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Git &amp; GitHub – Viva Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f6f8;--surface:#ffffff;--ink:#14212b;--muted:#51636f;--line:#d5dee4;--accent:#0b6e8a;--accent-soft:#dff0f5;--code-bg:#14212b;--code-ink:#e6f1f5;--warn:#9a4a00;--warn-soft:#fff0dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161c;--surface:#162029;--ink:#e6eef2;--muted:#9bb0bc;--line:#26343f;--accent:#5cc3de;--accent-soft:#17323c;--code-bg:#080e12;--code-ink:#e6f1f5;--warn:#ffb866;--warn-soft:#3a2810}}
+:root[data-theme="dark"]{--bg:#0e161c;--surface:#162029;--ink:#e6eef2;--muted:#9bb0bc;--line:#26343f;--accent:#5cc3de;--accent-soft:#17323c;--code-bg:#080e12;--code-ink:#e6f1f5;--warn:#ffb866;--warn-soft:#3a2810}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:17px}
+header.top{padding:40px 20px 28px;max-width:860px;margin:0 auto}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+main{max-width:860px;margin:0 auto;padding:8px 20px 80px}
+section{margin-top:44px}
+h2{font-size:1.7rem;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:26px 0 6px;color:var(--accent)}
+p{margin:8px 0}
+.lead{color:var(--muted);margin-bottom:14px}
+ul{padding-left:22px;margin:8px 0}li{margin:4px 0}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:10px 0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.85rem;line-height:1.65}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre .c{color:#7fa2b2}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft)}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.3em;color:var(--accent);font-weight:800}
+details[open] summary::before{content:"–"}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .a{padding:4px 16px 12px}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.check li{list-style:none;margin-left:-22px}
+.check input{margin-right:8px;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-size:.9rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+@media print{nav,.btns{display:none}body{background:#fff;color:#000}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Git &amp; GitHub<br>Viva Notes</h1>
+  <p class="sub">Quick revision sheet: concepts, commands, likely questions and the two tasks you should be able to show.</p>
+</header>
+<nav><div class="in">
+  <a href="#git-setup">Install &amp; setup</a><a href="#basics">Core commands</a><a href="#branch">Branch &amp; merge</a><a href="#conflict">Conflicts</a><a href="#github">GitHub</a><a href="#tasks">Tasks</a><a href="#qa">Viva Q&amp;A</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<main>
+
+<section id="intro">
+  <h2>Git vs GitHub</h2>
+  <div class="box">
+    <p><b>Git</b> is a distributed version control system that runs on your computer. It tracks changes to files so you can go back in time, work on features separately and collaborate.</p>
+    <p><b>GitHub</b> is a website that hosts Git repositories online and adds collaboration tools: pull requests, issues, README pages and access control.</p>
+  </div>
+</section>
+
+<section id="git-setup">
+  <h2>1. Git install &amp; setup</h2>
+  <p class="lead">Install Git, then tell it who you are. Every commit carries this name and email.</p>
+  <ul>
+    <li>Windows: download from git-scm.com and install (includes Git Bash).</li>
+    <li>macOS: <code>brew install git</code>. Ubuntu: <code>sudo apt install git</code>.</li>
+  </ul>
+<pre><code>git --version                               <span class="c"># check install</span>
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --list                           <span class="c"># verify settings</span></code></pre>
+  <div class="tip"><b>Remember:</b> <code>--global</code> applies to all repos for your user. Without it, the setting applies to the current repo only.</div>
+</section>
+
+<section id="basics">
+  <h2>2. init, clone, add, commit, push</h2>
+  <div class="scroll"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>git init</code></td><td>Turns the current folder into a new Git repo (creates hidden <code>.git</code> folder).</td></tr>
+    <tr><td><code>git clone &lt;url&gt;</code></td><td>Copies an existing remote repo to your machine, with full history.</td></tr>
+    <tr><td><code>git status</code></td><td>Shows changed, staged and untracked files.</td></tr>
+    <tr><td><code>git add &lt;file&gt;</code> / <code>git add .</code></td><td>Moves changes to the staging area.</td></tr>
+    <tr><td><code>git commit -m "msg"</code></td><td>Saves a snapshot of the staged changes to local history.</td></tr>
+    <tr><td><code>git push</code></td><td>Uploads local commits to the remote (GitHub).</td></tr>
+    <tr><td><code>git pull</code></td><td>Fetches and merges remote changes into your branch.</td></tr>
+    <tr><td><code>git log --oneline</code></td><td>Compact commit history.</td></tr>
+  </table></div>
+
+  <h3>The three areas</h3>
+  <p>Working directory → (<code>git add</code>) → Staging area → (<code>git commit</code>) → Local repository → (<code>git push</code>) → Remote repository.</p>
+
+  <h3>Typical first workflow</h3>
+<pre><code>git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/username/repo.git
+git push -u origin main</code></pre>
+  <p>Good commit messages are short, in present tense and say what changed, e.g. <code>Add contact form validation</code>.</p>
+</section>
+
+<section id="branch">
+  <h2>3. Branch &amp; merge</h2>
+  <p class="lead">A branch is an independent line of development. It lets you build a feature without breaking <code>main</code>.</p>
+<pre><code>git branch                      <span class="c"># list branches</span>
+git branch feature-login        <span class="c"># create</span>
+git checkout feature-login      <span class="c"># switch (or: git switch feature-login)</span>
+git checkout -b feature-login   <span class="c"># create + switch</span>
+
+<span class="c"># after finishing work on the feature:</span>
+git switch main
+git merge feature-login         <span class="c"># bring feature into main</span>
+git branch -d feature-login     <span class="c"># delete merged branch</span></code></pre>
+  <h3>Types of merge</h3>
+  <ul>
+    <li><b>Fast-forward:</b> main has no new commits, so Git just moves the pointer forward. No merge commit.</li>
+    <li><b>Three-way merge:</b> both branches have new commits, so Git creates a merge commit joining them.</li>
+  </ul>
+</section>
+
+<section id="conflict">
+  <h2>4. Resolving conflicts</h2>
+  <p class="lead">A conflict happens when two branches change the same lines of the same file, and Git cannot decide which to keep.</p>
+  <p>Git marks the file like this:</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;h1&gt;Welcome to my site&lt;/h1&gt;        <span class="c"># your current branch</span>
+=======
+&lt;h1&gt;Hello, visitor&lt;/h1&gt;           <span class="c"># incoming branch</span>
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-login</code></pre>
+  <h3>Steps to resolve</h3>
+  <ul>
+    <li>Run <code>git status</code> to see which files are conflicted.</li>
+    <li>Open each file, keep the correct code, and delete the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines.</li>
+    <li><code>git add &lt;file&gt;</code> to mark it resolved.</li>
+    <li><code>git commit</code> to finish the merge.</li>
+  </ul>
+  <div class="tip"><b>Escape hatch:</b> <code>git merge --abort</code> cancels the merge and returns to the state before it.</div>
+</section>
+
+<section id="github">
+  <h2>5. GitHub</h2>
+
+  <h3>Repository creation</h3>
+  <ul>
+    <li>GitHub → <b>New repository</b> → choose a name, description, public or private.</li>
+    <li>Optional: add a README, <code>.gitignore</code> and licence.</li>
+    <li>Copy the repo URL and connect it with <code>git remote add origin &lt;url&gt;</code>.</li>
+  </ul>
+
+  <h3>Pull requests (PR)</h3>
+  <p>A PR is a request to merge your branch into another branch (usually <code>main</code>) with review and discussion first.</p>
+<pre><code>git checkout -b feature-navbar
+<span class="c"># edit, add, commit</span>
+git push -u origin feature-navbar
+<span class="c"># GitHub → Compare &amp; pull request → write title/description → Create</span></code></pre>
+  <ul>
+    <li>Teammates review code, comment, request changes or approve.</li>
+    <li>When approved, click <b>Merge pull request</b> (merge commit, squash or rebase).</li>
+  </ul>
+
+  <h3>Issues</h3>
+  <p>Issues track bugs, tasks and feature ideas. They can have labels, assignees and milestones. Writing <code>Fixes #12</code> in a PR closes issue 12 automatically when merged.</p>
+
+  <h3>README &amp; documentation</h3>
+  <p>The README is the front page of the repo, written in Markdown (<code>README.md</code>). A good one includes:</p>
+  <ul>
+    <li>Project title and short description</li>
+    <li>Screenshots or live demo link</li>
+    <li>Technologies used</li>
+    <li>How to install and run</li>
+    <li>Features, author and licence</li>
+  </ul>
+<pre><code># My Portfolio
+A responsive personal portfolio built with HTML, CSS and JavaScript.
+
+## Features
+- About, Projects and Contact sections
+
+## Run locally
+git clone https://github.com/username/portfolio.git</code></pre>
+</section>
+
+<section id="tasks">
+  <h2>Tasks to be ready to demonstrate</h2>
+
+  <h3>Task 1: Push previous portfolio project to GitHub</h3>
+<pre><code>cd portfolio
+git init
+git add .
+git commit -m "Add portfolio project"
+git branch -M main
+git remote add origin https://github.com/username/portfolio.git
+git push -u origin main</code></pre>
+  <p>Then add a README and check that the files appear on GitHub. Optionally enable GitHub Pages to host it.</p>
+
+  <h3>Task 2: Team collaboration using branches</h3>
+  <ul>
+    <li>Each teammate clones the repo and creates their own branch (e.g. <code>feature-header</code>, <code>feature-footer</code>).</li>
+    <li>Commit and push the branch, then open a pull request into <code>main</code>.</li>
+    <li>A teammate reviews and merges. Resolve conflicts if two people edited the same lines.</li>
+    <li>Everyone runs <code>git pull</code> on <code>main</code> to stay in sync.</li>
+  </ul>
+
+  <h3>Pre-viva checklist</h3>
+  <ul class="check">
+    <li><label><input type="checkbox"> Git installed and name/email configured</label></li>
+    <li><label><input type="checkbox"> Portfolio visible on my GitHub account</label></li>
+    <li><label><input type="checkbox"> README added to the portfolio repo</label></li>
+    <li><label><input type="checkbox"> I can create a branch, merge it and explain the result</label></li>
+    <li><label><input type="checkbox"> I can explain and fix a merge conflict</label></li>
+    <li><label><input type="checkbox"> I have opened at least one PR and one issue</label></li>
+  </ul>
+</section>
+
+<section id="qa">
+  <h2>Likely viva questions</h2>
+  <p class="lead">Tap a question to reveal a short answer you can say out loud.</p>
+  <div class="btns"><button id="openAll" type="button">Open all</button><button id="closeAll" type="button">Close all</button></div>
+
+  <details><summary>What is Git?</summary><div class="a">A distributed version control system that tracks file changes, so you can revert, compare and collaborate. It works locally, even without internet.</div></details>
+  <details><summary>What is the difference between Git and GitHub?</summary><div class="a">Git is the tool that tracks versions on your computer. GitHub is an online platform that hosts Git repositories and adds pull requests, issues and team features.</div></details>
+  <details><summary>Difference between git clone and git init?</summary><div class="a"><code>init</code> creates a brand new empty repo. <code>clone</code> copies an existing remote repo, including its history.</div></details>
+  <details><summary>What is the staging area?</summary><div class="a">A holding area between your working files and a commit. <code>git add</code> puts changes there so you choose exactly what goes in the next commit.</div></details>
+  <details><summary>Difference between git add and git commit?</summary><div class="a"><code>add</code> stages changes. <code>commit</code> permanently records the staged snapshot in local history.</div></details>
+  <details><summary>Difference between git fetch and git pull?</summary><div class="a"><code>fetch</code> only downloads remote changes. <code>pull</code> = fetch + merge into your current branch.</div></details>
+  <details><summary>Why use branches?</summary><div class="a">To develop features or fix bugs in isolation without breaking the stable <code>main</code> branch, and to let several people work in parallel.</div></details>
+  <details><summary>What is a merge conflict and how do you fix it?</summary><div class="a">It occurs when two branches edit the same part of a file. Open the file, choose the correct code, remove the conflict markers, then <code>git add</code> and <code>git commit</code>.</div></details>
+  <details><summary>What is a pull request?</summary><div class="a">A request on GitHub to merge one branch into another. It enables code review, discussion and checks before the code reaches <code>main</code>.</div></details>
+  <details><summary>What are GitHub Issues used for?</summary><div class="a">Tracking bugs, tasks and ideas, with labels, assignees and discussion. They can be linked to PRs.</div></details>
+  <details><summary>Why is a README important?</summary><div class="a">It explains what the project is, how to install and run it, and how to use it. It is the first thing visitors and employers see.</div></details>
+  <details><summary>What does git push -u origin main mean?</summary><div class="a">It pushes local <code>main</code> to the remote called <code>origin</code> and sets it as the upstream, so later you can just type <code>git push</code>.</div></details>
+  <details><summary>What is .gitignore?</summary><div class="a">A file listing files or folders Git should not track, such as <code>node_modules/</code>, passwords or build output.</div></details>
+  <details><summary>How do you undo a mistake?</summary><div class="a"><code>git restore &lt;file&gt;</code> discards unstaged changes. <code>git reset HEAD~1</code> undoes the last commit locally. <code>git revert &lt;id&gt;</code> safely creates a new commit that undoes an old one (use this for pushed commits).</div></details>
+</section>
+
+<section id="cheat">
+  <h2>One-page cheat sheet</h2>
+<pre><code>git config --global user.name "Name"     <span class="c"># setup</span>
+git init | git clone &lt;url&gt;                <span class="c"># start</span>
+git status | git log --oneline           <span class="c"># inspect</span>
+git add . | git commit -m "msg"          <span class="c"># save</span>
+git remote add origin &lt;url&gt;              <span class="c"># link GitHub</span>
+git push -u origin main | git pull       <span class="c"># sync</span>
+git switch -c new-branch                 <span class="c"># branch</span>
+git merge new-branch                     <span class="c"># merge</span>
+git merge --abort                        <span class="c"># cancel bad merge</span></code></pre>
+  <div class="tip">Viva tip: if you don’t remember a command exactly, explain the idea first (what you want Git to do), then give the command. Examiners value understanding over memorising.</div>
+</section>
+
+</main>
+<script>
+(function(){
+  var ds=document.querySelectorAll('#qa details');
+  document.getElementById('openAll').addEventListener('click',function(){ds.forEach(function(d){d.open=true;});});
+  document.getElementById('closeAll').addEventListener('click',function(){ds.forEach(function(d){d.open=false;});});
+})();
+</script>
+</body>
+</html>
