@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript Learning Notes: Phase 1</title>
+<style>
+:root{--bg:#f4f6f8;--sf:#fff;--ink:#1b2530;--mu:#5b6876;--ln:#dde3ea;--ac:#0b6f6a;--ok:#1f8a4c;--hl:#f7df1e;--side:#13202b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141a;--sf:#17212b;--ink:#e7edf3;--mu:#98a6b4;--ln:#26323e;--ac:#4fd1c5;--ok:#4cc27f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141a;--sf:#17212b;--ink:#e7edf3;--mu:#98a6b4;--ln:#26323e;--ac:#4fd1c5;--ok:#4cc27f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;background:rgba(127,140,155,.18);padding:1px 5px;border-radius:4px;font-size:.9em}
+#side{position:fixed;inset:0 auto 0 0;width:270px;background:var(--side);color:#d5dde5;overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);z-index:20;transition:transform .2s}
+#side .brand{padding:18px 18px 8px;font:700 19px Georgia,serif;color:#fff}
+#side .brand i{display:inline-block;background:var(--hl);color:#111;font:700 14px system-ui;padding:2px 6px;border-radius:3px;margin-right:8px;font-style:normal}
+.prog{margin:6px 18px 12px;font-size:13px;color:#9fb0bf}
+.bar{height:6px;background:#26384a;border-radius:9px;overflow:hidden;margin-top:6px}.bar b{display:block;height:100%;width:0;background:var(--hl);transition:width .3s}
+#nav a{display:flex;gap:10px;align-items:center;padding:8px 18px;color:#c4cfda;text-decoration:none;font-size:14.5px;border-left:4px solid transparent}
+#nav a:hover{background:#1c2d3b}
+#nav a.on{background:#1c2d3b;color:#fff;border-left-color:var(--hl)}
+#nav a .n{width:22px;color:#7f93a5;font-size:12px;text-align:right}
+#nav a .c{margin-left:auto;color:#5fd08a;font-weight:700}
+#top{display:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--side);color:#fff;padding:10px 14px;align-items:center;gap:12px}
+#top button{background:none;border:1px solid #4a5d6e;color:#fff;border-radius:6px;font-size:18px;padding:2px 10px;cursor:pointer}
+main{margin-left:270px;padding:32px clamp(16px,4vw,48px) 64px;max-width:calc(900px + 270px)}
+main>*{max-width:860px}
+.tag{display:inline-block;background:var(--hl);color:#111;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(26px,4vw,38px)}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px 20px;margin-top:18px}
+section h2{font-size:20px;margin-bottom:8px}
+.pre{position:relative;margin:10px 0}
+pre{margin:0;background:#0f1923;color:#e6edf3;border-radius:8px;padding:14px 14px 14px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Consolas,Menlo,monospace;tab-size:2}
+.cp{position:absolute;top:6px;right:6px;font-size:12px;background:#223445;color:#dbe6ef;border:0;border-radius:5px;padding:3px 9px;cursor:pointer}
+.out{background:rgba(31,138,76,.12);border-left:4px solid var(--ok);padding:8px 12px;border-radius:0 8px 8px 0;font:13.5px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.out span{display:block;font:600 12px system-ui;color:var(--ok);margin-bottom:2px}
+.q{padding:10px 0;border-top:1px dashed var(--ln)}.q:first-of-type{border-top:0}
+button.b{background:var(--sf);color:var(--ac);border:1px solid var(--ac);border-radius:7px;padding:5px 12px;font-size:14px;cursor:pointer;margin:6px 8px 0 0}
+button.b:hover{background:var(--ac);color:var(--sf)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.rev{margin-top:8px;display:none}.rev.show{display:block}
+.rev .a{background:rgba(127,140,155,.12);border-radius:8px;padding:8px 12px}
+.hint{border-left:4px solid var(--hl);padding:6px 12px;background:rgba(247,223,30,.15);border-radius:0 8px 8px 0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+button.done{background:var(--ok);color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer;font-size:15px}
+button.done.is{background:transparent;color:var(--ok);border:2px solid var(--ok)}
+.nv{margin-left:auto;display:flex;gap:8px}.nv a{color:var(--ac);text-decoration:none;border:1px solid var(--ln);padding:8px 14px;border-radius:8px;background:var(--sf)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.grid a{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:15px}
+.grid a:hover{border-color:var(--ac)}.grid .n{color:var(--mu);font-size:12px;width:20px}.grid .c{margin-left:auto;color:var(--ok);font-weight:700}
+.phase{font-size:15px;color:var(--mu);margin:6px 0 0}
+@media(max-width:820px){#side{transform:translateX(-100%)}#side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.5)}#top{display:flex}main{margin-left:0;padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="side" aria-label="Modules"><div class="brand"><i>JS</i>Learning Notes</div><div class="prog"><span id="pt"></span><div class="bar"><b id="pb"></b></div></div><div id="nav"></div></nav>
+<div id="top"><button id="mb" aria-label="Open module list">☰</button><strong>JavaScript · Phase 1</strong></div>
+<main id="main"></main>
+<script>
+const M=(id,t,ov,code,out,qs,ch)=>({id,t,ov,code,out,qs,ch});
+const D=[
+M("js-home","JS Home","JavaScript is the language that makes web pages <b>do things</b>. HTML builds the page, CSS styles it, JavaScript adds behavior. It runs in your browser, so you only need a browser to start.",
+`// Open your browser console (F12) and run:
+console.log("Hello, JavaScript!");`,"Hello, JavaScript!",
+[["Which of HTML, CSS and JavaScript adds behavior to a page?","JavaScript. HTML is structure, CSS is style."],["Are Java and JavaScript the same language?","No. They are different languages that just share part of a name."]],
+["Write one line that prints your name in the console.","Put your name inside quotes inside console.log( ).",`console.log("Sara");`]),
+M("intro","Introduction","JavaScript can change page text, change styles, and show or hide things. It reacts to what the visitor does, like clicking a button.",
+`// Find the element with id "demo" and change its text
+document.getElementById("demo").innerHTML = "Hello!";`,"The paragraph with id=\"demo\" now shows: Hello!",
+[["Name two things JavaScript can do on a page.","Change text, change styles, hide or show elements, react to clicks (any two)."],["What does getElementById find?","One HTML element that has the matching id."]],
+["Change a paragraph with id \"msg\" so it says \"Welcome!\".","Use getElementById, then innerHTML.",`document.getElementById("msg").innerHTML = "Welcome!";`]),
+M("where-to","Where To","JavaScript goes inside a <code>&lt;script&gt;</code> tag, or in an outside <code>.js</code> file linked with <code>src</code>. Put scripts at the end of <code>&lt;body&gt;</code> so the page loads first.",
+`<body>
+  <p id="demo"></p>
+  <script>
+    document.getElementById("demo").innerHTML = "Inline script";
+  <\/script>
+  <script src="app.js"><\/script> <!-- external file -->
+</body>`,"The page shows: Inline script (app.js runs next)",
+[["Which HTML tag holds JavaScript?","<script>"],["How do you link a file named app.js?","<script src=\"app.js\"><\/script>"]],
+["Write the line that links app.js at the end of the body.","Use the src attribute.",`<body>
+  ...
+  <script src="app.js"><\/script>
+</body>`]),
+M("output","Output","Four common ways to show results: <code>innerHTML</code> (inside an element), <code>document.write()</code> (testing only), <code>alert()</code> (popup) and <code>console.log()</code> (for debugging).",
+`console.log("Shown in the console");
+alert("Shown in a popup");
+document.getElementById("demo").innerHTML = "Shown in the page";`,"Console: Shown in the console\nPopup: Shown in a popup\nPage: Shown in the page",
+[["Which method is best for debugging?","console.log()"],["Show a popup that says Hi.",`alert("Hi");`]],
+["Use a script to write \"My first output\" into a paragraph with id \"p1\" and also log it.","Do two lines: innerHTML and console.log.",`document.getElementById("p1").innerHTML = "My first output";
+console.log("My first output");`]),
+M("syntax","Syntax","A program is a list of <b>statements</b>, usually ending in <code>;</code>. Store values in variables with <code>let</code> (can change) or <code>const</code> (cannot change). JavaScript is case sensitive. <code>//</code> starts a comment.",
+`let name = "Sam";   // can change later
+const year = 2025;  // stays the same
+name = "Alex";
+console.log(name, year);`,"Alex 2025",
+[["Difference between let and const?","let can be reassigned; const cannot."],["Is Name the same variable as name?","No. JavaScript is case sensitive."]],
+["Store your name and age in two variables and print both.","Use let or const, then console.log on each.",`const name = "Sara";
+const age = 20;
+console.log(name);
+console.log(age);`]),
+M("operators","Operators","Operators work on values. Math: <code>+ - * / % **</code>. Compare: <code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code> (result is true or false). Logic: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not). Always prefer <code>===</code> over <code>==</code>.",
+`let a = 10, b = 3;
+console.log(a + b);   // 13
+console.log(a % b);   // 1 (remainder)
+console.log(a > 5 && b < 5); // true
+console.log(a === "10");     // false`,"13\n1\ntrue\nfalse",
+[["What is 7 % 2?","1 (the remainder)."],["Why use === instead of ==?","=== also checks the type, so it avoids surprises."]],
+["price is 50, qty is 3. Print the total and whether it is above 100.","total = price * qty, then compare.",`const price = 50, qty = 3;
+const total = price * qty;
+console.log(total);
+console.log(total > 100);`]),
+M("if","If Conditions","<code>if</code> runs code only when a condition is true. Add <code>else if</code> and <code>else</code> for other cases. <code>switch</code> is a tidy way to match one value to many cases.",
+`let score = 72;
+if (score >= 90) {
+  console.log("A");
+} else if (score >= 70) {
+  console.log("B");
+} else {
+  console.log("Keep trying");
+}`,"B",
+[["Write an if that prints Adult when age is 18 or more.",`if (age >= 18) { console.log("Adult"); }`],["When does else run?","When none of the earlier conditions were true."]],
+["temp is 30. Print Hot if 30 or more, Warm if 20 or more, else Cold.","Check the biggest number first.",`let temp = 30;
+if (temp >= 30) console.log("Hot");
+else if (temp >= 20) console.log("Warm");
+else console.log("Cold");`]),
+M("loops","Loops","Loops repeat code. <code>for</code> is best when you know how many times. <code>while</code> repeats while a condition stays true. <code>break</code> stops a loop, <code>continue</code> skips one round.",
+`for (let i = 1; i <= 3; i++) {
+  console.log("Round " + i);
+}
+let n = 3;
+while (n > 0) { n--; }`,"Round 1\nRound 2\nRound 3",
+[["Print the numbers 1 to 3.",`for (let i = 1; i <= 3; i++) { console.log(i); }`],["What causes an infinite loop?","A condition that never becomes false, like forgetting n--."]],
+["Print the even numbers from 2 to 10.","Loop 1 to 10 and use if with % 2.",`for (let i = 1; i <= 10; i++) {
+  if (i % 2 === 0) console.log(i);
+}`]),
+M("strings","Strings","A string is text in quotes. Handy tools: <code>length</code>, <code>toUpperCase()</code>, <code>slice()</code>, <code>includes()</code>, <code>replace()</code>, <code>trim()</code>. Backticks let you put variables inside text with <code>${ }</code>.",
+`let word = "JavaScript";
+console.log(word.length);        // 10
+console.log(word.slice(0, 4));   // Java
+console.log(word.toUpperCase());
+let who = "Sam";
+console.log(\`Hi \${who}!\`);`,"10\nJava\nJAVASCRIPT\nHi Sam!",
+[["What is the length of \"Hello\"?","5"],["Get \"Java\" from \"JavaScript\".",`"JavaScript".slice(0, 4)`]],
+["name is \"  ada  \". Remove spaces, make it uppercase and print Hello, ADA.","Chain trim() and toUpperCase().",`let name = "  ada  ";
+name = name.trim().toUpperCase();
+console.log("Hello, " + name);`]),
+M("numbers","Numbers","JavaScript has one number type for whole and decimal numbers. Use <code>toFixed(2)</code> to round for display, <code>Number()</code> or <code>parseInt()</code> to turn text into numbers. Bad conversions give <code>NaN</code> (not a number).",
+`let price = 19.987;
+console.log(price.toFixed(2));    // "19.99"
+console.log(Number("42") + 1);    // 43
+console.log(Number("abc"));       // NaN`,"19.99\n43\nNaN",
+[["What does (3.14159).toFixed(1) give?","\"3.1\""],["What is Number(\"abc\")?","NaN"]],
+["price is the text \"19.99\" and qty is 3. Print the total with 2 decimals.","Convert with Number() first.",`const price = "19.99";
+const total = Number(price) * 3;
+console.log(total.toFixed(2));`]),
+M("functions","Functions","A function is a reusable block of code. It can take <b>parameters</b> (inputs) and <b>return</b> a result. Define it once, call it many times.",
+`function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3));
+console.log(add(10, 5));`,"5\n15",
+[["Write a function double(n) that returns n times 2.","function double(n) { return n * 2; }"],["Difference between console.log and return?","console.log only shows a value. return gives the value back so you can use it."]],
+["Write isAdult(age) that returns true when age is 18 or more.","The comparison itself is true or false.",`function isAdult(age) {
+  return age >= 18;
+}
+console.log(isAdult(20)); // true`]),
+M("timers","Timers","<code>setTimeout(fn, ms)</code> runs a function once after a delay. <code>setInterval(fn, ms)</code> repeats it. <code>clearInterval(id)</code> stops it. Time is in milliseconds (1000 = 1 second).",
+`setTimeout(function () {
+  console.log("2 seconds later");
+}, 2000);`,"(after 2 seconds) 2 seconds later",
+[["How many ms is 3 seconds?","3000"],["How do you stop a setInterval?","Save its id and call clearInterval(id)."]],
+["Count 3, 2, 1 then print Go! (one step per second).","Use setInterval and stop it when n reaches 0.",`let n = 3;
+const id = setInterval(function () {
+  if (n === 0) { console.log("Go!"); clearInterval(id); }
+  else { console.log(n); n--; }
+}, 1000);`]),
+M("objects","Objects","An object groups related data as <b>key: value</b> pairs. Read values with <code>obj.key</code>. A function inside an object is a <b>method</b>; <code>this</code> means the object itself.",
+`const person = {
+  name: "Mia",
+  age: 25,
+  greet: function () { return "Hi, I am " + this.name; }
+};
+console.log(person.name);
+console.log(person.greet());`,"Mia\nHi, I am Mia",
+[["How do you read the age from person?","person.age"],["Add a city property to person.",`person.city = "Dhaka";`]],
+["Make a car object (brand, year) with a method describe() that returns a sentence.","Use this.brand inside the method.",`const car = {
+  brand: "Toyota", year: 2020,
+  describe: function () { return this.brand + " from " + this.year; }
+};
+console.log(car.describe());`]),
+M("scope","Scope","Scope decides where a variable can be used. A variable made inside a function or a <code>{ }</code> block with <code>let</code>/<code>const</code> stays there. Variables outside everything are global.",
+`let outside = "everyone can see me";
+function test() {
+  let inside = "only test() sees me";
+  console.log(outside);
+}
+test();
+// console.log(inside); // Error!`,"everyone can see me",
+[["Can code outside a function use a let declared inside it?","No. It only exists inside."],["Why prefer let/const over var?","They stay inside their block, which prevents mix-ups."]],
+["This fails: function calc(){ let total = 5 * 2; } calc(); console.log(total); Fix it.","Return the value out of the function.",`function calc() { return 5 * 2; }
+let total = calc();
+console.log(total); // 10`]),
+M("dates","Dates","Create a date with <code>new Date()</code> (now) or <code>new Date(2025, 0, 15)</code>. Read parts with <code>getFullYear()</code>, <code>getMonth()</code>, <code>getDate()</code>. Months start at 0 (January is 0).",
+`const d = new Date(2025, 2, 15); // March 15
+console.log(d.getFullYear()); // 2025
+console.log(d.getMonth());    // 2
+console.log(d.getDate());     // 15`,"2025\n2\n15",
+[["What does getMonth() return for March?","2"],["How do you get the current date?","new Date()"]],
+["Print today’s date as day/month/year with the correct month.","Add 1 to getMonth().",`const d = new Date();
+console.log(d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear());`]),
+M("arrays","Arrays","An array is an ordered list. Index starts at 0. Use <code>push()</code> to add, <code>pop()</code> to remove the last item, <code>length</code> for the size, <code>includes()</code> to search. Loop with <code>for</code>.",
+`const fruits = ["apple", "banana"];
+fruits.push("mango");
+console.log(fruits[0]);       // apple
+console.log(fruits.length);   // 3
+for (let i = 0; i < fruits.length; i++) {
+  console.log(fruits[i]);
+}`,"apple\n3\napple\nbanana\nmango",
+[["Which index is the first item?","0"],["Add \"kiwi\" to fruits.",`fruits.push("kiwi");`]],
+["For [4, 8, 15], print the average.","Add all items in a loop, divide by length.",`const nums = [4, 8, 15];
+let sum = 0;
+for (let i = 0; i < nums.length; i++) sum += nums[i];
+console.log(sum / nums.length); // 9`]),
+M("sets","Sets","A Set stores <b>unique</b> values only. Use <code>add()</code>, <code>has()</code>, <code>delete()</code> and <code>size</code>.",
+`const s = new Set([1, 2, 2, 3]);
+s.add(4);
+console.log(s.size);    // 4
+console.log(s.has(2));  // true`,"4\ntrue",
+[["What is the size of new Set([1,1,2])?","2"],["What does has() return?","true or false."]],
+["names = [\"Ann\",\"Bo\",\"Ann\"]. Print how many unique names there are.","Add every name into a Set.",`const names = ["Ann", "Bo", "Ann"];
+const s = new Set();
+for (let i = 0; i < names.length; i++) s.add(names[i]);
+console.log(s.size); // 2`]),
+M("maps","Maps","A Map stores key/value pairs. Unlike a plain object, keys can be any type. Use <code>set()</code>, <code>get()</code>, <code>has()</code>, <code>delete()</code>, <code>size</code>.",
+`const prices = new Map();
+prices.set("apple", 3);
+prices.set("milk", 5);
+console.log(prices.get("milk"));  // 5
+console.log(prices.size);         // 2`,"5\n2",
+[["How do you read the value for \"apple\"?",`prices.get("apple")`],["One way a Map differs from an object?","Keys can be any type, not just text."]],
+["Store scores for Ali (80), Bo (90), Cy (70) in a Map and print Bo’s.","Use set() three times, then get().",`const scores = new Map();
+scores.set("Ali", 80);
+scores.set("Bo", 90);
+scores.set("Cy", 70);
+console.log(scores.get("Bo"));`]),
+M("iterations","Iterations","<code>for...of</code> loops over values in arrays, strings, sets and maps. <code>for...in</code> loops over the <b>keys</b> of an object. <code>forEach</code> runs a function for each array item.",
+`for (const letter of "Hi") console.log(letter);
+const car = { brand: "Kia", year: 2020 };
+for (const key in car) {
+  console.log(key + ": " + car[key]);
+}`,"H\ni\nbrand: Kia\nyear: 2020",
+[["for...of or for...in loops over object keys?","for...in"],["Loop over the letters of \"Hi\".",`for (const c of "Hi") console.log(c);`]],
+["Loop over {a:1, b:2, c:3} and print each pair and the total.","for...in, and add obj[key] to a sum.",`const o = { a: 1, b: 2, c: 3 };
+let sum = 0;
+for (const k in o) { console.log(k, o[k]); sum += o[k]; }
+console.log(sum); // 6`]),
+M("math","Math","The <code>Math</code> object has number tools: <code>round</code>, <code>floor</code> (down), <code>ceil</code> (up), <code>max</code>, <code>min</code>, <code>sqrt</code>, <code>PI</code> and <code>random()</code> (0 up to, not including, 1).",
+`console.log(Math.round(4.6));  // 5
+console.log(Math.floor(4.9));  // 4
+console.log(Math.max(3, 9, 5)); // 9
+let dice = Math.floor(Math.random() * 6) + 1;`,"5\n4\n9",
+[["What is Math.floor(4.9)?","4"],["How do you get a random whole number from 1 to 6?","Math.floor(Math.random() * 6) + 1"]],
+["Pick a random fruit from [\"apple\",\"kiwi\",\"plum\"] and print it.","Random index from 0 to length - 1.",`const f = ["apple", "kiwi", "plum"];
+const i = Math.floor(Math.random() * f.length);
+console.log(f[i]);`]),
+M("regexp","RegExp","A regular expression is a pattern for matching text, written between slashes. <code>\\d</code> is a digit, <code>+</code> means one or more, <code>^</code> and <code>$</code> mark start and end. <code>test()</code> returns true or false.",
+`const hasNumber = /\\d/;
+console.log(hasNumber.test("abc1")); // true
+console.log(hasNumber.test("abc"));  // false
+console.log("a1b2".replace(/\\d/g, "#")); // a#b#`,"true\nfalse\na#b#",
+[["What does test() return?","true or false."],["Which pattern matches one digit?","\\d"]],
+["Check that a string is exactly a 4-digit PIN.","Anchor with ^ and $ and use \\d{4}.",`const pin = /^\\d{4}$/;
+console.log(pin.test("1234")); // true
+console.log(pin.test("12a4")); // false`]),
+M("data-types","Data Types","Main types: string, number, boolean, undefined, null, object, bigint, symbol. Check with <code>typeof</code>. Arrays and dates are objects. <code>undefined</code> means no value yet; <code>null</code> means empty on purpose.",
+`console.log(typeof "hi");   // string
+console.log(typeof 42);     // number
+console.log(typeof true);   // boolean
+let x;
+console.log(typeof x);      // undefined`,"string\nnumber\nboolean\nundefined",
+[["typeof 42 gives?","\"number\""],["undefined vs null?","undefined is no value yet; null is empty on purpose."]],
+["Write describe(v) that returns \"It is a number\" style text using typeof.","Join text with typeof v.",`function describe(v) {
+  return "It is a " + typeof v;
+}
+console.log(describe(5));`]),
+M("errors","Errors","Put risky code in <code>try</code>. If it fails, <code>catch</code> runs instead of crashing. <code>finally</code> always runs. Use <code>throw</code> to make your own error.",
+`try {
+  missingFunction();
+} catch (err) {
+  console.log("Oops: " + err.name);
+} finally {
+  console.log("Done");
+}`,"Oops: ReferenceError\nDone",
+[["When does catch run?","Only when the try block throws an error."],["When does finally run?","Always, error or not."]],
+["Write divide(a, b) that throws when b is 0. Call it inside try/catch.","throw new Error(\"message\")",`function divide(a, b) {
+  if (b === 0) throw new Error("Cannot divide by 0");
+  return a / b;
+}
+try { console.log(divide(4, 0)); }
+catch (e) { console.log(e.message); }`]),
+M("debugging","Debugging","Debugging means finding and fixing bugs. Open DevTools with <b>F12</b> and read the Console for red errors. Use <code>console.log()</code> to check values, and breakpoints to pause code line by line. A classic bug: <code>=</code> (assign) instead of <code>===</code> (compare).",
+`let x = 5;
+// Bug: this assigns, so it is always true
+if (x = 10) { console.log("wrong"); }
+// Fix:
+if (x === 10) { console.log("right"); }`,"wrong (the bug), then nothing for the fixed line",
+[["Which key opens DevTools in most browsers?","F12"],["Why is console.log useful for debugging?","It shows what values your variables really hold."]],
+["Find the bug: nums=[1,2,3]; sum=0; for(let i=0;i<=nums.length;i++){sum+=nums[i];} prints NaN.","Look at the loop condition.",`i <= nums.length goes one step too far.
+Fix: i < nums.length   (sum becomes 6)`]),
+M("style-guide","Style Guide","Clean code is easier to read. Use clear names in <b>camelCase</b>, spaces around operators, 2-space indent, <code>const</code> by default, and one statement per line.",
+`// Hard to read
+let x=5*y;function f(a){return a*2}
+
+// Easy to read
+const total = 5 * price;
+function doubleNumber(n) {
+  return n * 2;
+}`,"(no output, this is about how code looks)",
+[["Which naming style is common for variables?","camelCase, like userName."],["Rewrite neatly: let x=5*y;","let x = 5 * y;"]],
+["Rewrite function a(b,c){return b*c} with clear names and spacing.","Name it after what it does.",`function calculateArea(width, height) {
+  return width * height;
+}`]),
+M("reference","Reference","A reference page lists every feature with its <b>syntax</b>, <b>parameters</b> (inputs) and <b>return value</b> (output). Good places: W3Schools JS Reference and MDN. Look things up often; nobody memorizes everything.",
+`// Looked up "toUpperCase" in the reference:
+// Syntax: string.toUpperCase()
+// Returns: a new string in capitals
+console.log("code".toUpperCase());`,"CODE",
+[["In a reference, what does \"returns\" tell you?","What value you get back from the method."],["Method not working: what to check first?","Its syntax and parameters in the reference."]],
+["Look up padStart() and turn 7 into \"007\".","padStart(totalLength, fillText)",`console.log(String(7).padStart(3, "0")); // 007`]),
+M("projects","Projects","Projects combine everything you know. Plan first: write the steps in plain words, then code one step at a time and test each step with <code>console.log</code>.",
+`// Mini project: tip calculator
+function tip(bill, percent) {
+  return (bill * percent / 100).toFixed(2);
+}
+console.log("Tip: " + tip(80, 15));`,"Tip: 12.00",
+[["What should you do before writing code?","Write the steps in plain words."],["How do you test small pieces?","Run them and check values with console.log."]],
+["Grade calculator: scores [70, 85, 90]. Print the average and Pass if 60 or more.","Use a loop for the sum, then if/else.",`const scores = [70, 85, 90];
+let sum = 0;
+for (const s of scores) sum += s;
+const avg = sum / scores.length;
+console.log(avg.toFixed(1), avg >= 60 ? "Pass" : "Fail");`]),
+M("versions","Versions","JavaScript follows the <b>ECMAScript</b> (ES) standard. ES5 (2009) was the long-time base. <b>ES6 (2015)</b> was a big update: <code>let</code>, <code>const</code>, arrow functions, template literals, classes, promises. New small updates arrive every year.",
+`// Old way
+function add(a, b) { return a + b; }
+// ES6 arrow function
+const addNew = (a, b) => a + b;
+console.log(addNew(2, 3));`,"5",
+[["What does ES stand for?","ECMAScript."],["Name one ES6 feature.","let/const, arrow functions, template literals, classes (any one)."]],
+["Rewrite function square(n){ return n * n; } as an arrow function.","Use const name = (n) => ...",`const square = (n) => n * n;
+console.log(square(4)); // 16`]),
+M("html-dom","HTML DOM","The DOM is the page as a tree of objects that JavaScript can change. Find elements with <code>getElementById</code> or <code>querySelector</code>, change them with <code>textContent</code> or <code>style</code>, and create new ones with <code>createElement</code>.",
+`<h1 id="title">Old title</h1>
+<script>
+  const t = document.querySelector("#title");
+  t.textContent = "New title";
+  t.style.color = "teal";
+<\/script>`,"The heading now reads New title in teal.",
+[["Select the first element with class \"item\".",`document.querySelector(".item")`],["Make #title red.",`document.getElementById("title").style.color = "red";`]],
+["Given <ul id=\"list\"></ul>, add a new <li> that says Milk.","createElement, textContent, appendChild.",`const li = document.createElement("li");
+li.textContent = "Milk";
+document.getElementById("list").appendChild(li);`]),
+M("html-events","HTML Events","Events are things that happen: click, typing, mouse over. Use <code>addEventListener</code> to run a function when an event happens.",
+`<button id="btn">Clicked 0 times</button>
+<script>
+  let count = 0;
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", function () {
+    count++;
+    btn.textContent = "Clicked " + count + " times";
+  });
+<\/script>`,"Each click updates the button text.",
+[["Which method attaches an event?","addEventListener"],["Which event fires when a key is pressed in a text box?","\"input\" (or \"keydown\")."]],
+["Make a button toggle a paragraph #info between hidden and visible.","Switch style.display between \"none\" and \"block\".",`let shown = true;
+document.getElementById("tg").addEventListener("click", function () {
+  shown = !shown;
+  document.getElementById("info").style.display = shown ? "block" : "none";
+});`]),
+M("html-first","HTML First","Time to put it together: a real page with HTML for structure and JavaScript for behavior. Put the script at the bottom, find elements by id, listen for a click, read the input value, update the page.",
+`<input id="nm" placeholder="Your name">
+<button id="go">Greet</button>
+<p id="out"></p>
+<script>
+  document.getElementById("go").addEventListener("click", function () {
+    const name = document.getElementById("nm").value;
+    document.getElementById("out").textContent = "Hello, " + name + "!";
+  });
+<\/script>`,"Type Sam and click Greet: Hello, Sam!",
+[["How do you read what is typed in an input?","input.value"],["Why put the script at the end of the body?","So the elements already exist when the script runs."]],
+["Build a counter: a number, a + button and a − button.","Keep count in a variable; update textContent on each click.",`<span id="n">0</span>
+<button id="up">+</button> <button id="dn">-</button>
+<script>
+  let c = 0; const n = document.getElementById("n");
+  document.getElementById("up").addEventListener("click", function () { n.textContent = ++c; });
+  document.getElementById("dn").addEventListener("click", function () { n.textContent = --c; });
+<\/script>`])
+];
+const K="jsnote-p1-done";let done={};
+try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){done={}}
+const $=s=>document.querySelector(s),side=$("#side"),main=$("#main");
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}};
+const cnt=()=>D.filter(m=>done[m.id]).length;
+function nav(cur){
+  $("#nav").innerHTML='<a href="#roadmap" class="'+(cur==="roadmap"?"on":"")+'"><span class="n">★</span>Roadmap</a>'+D.map((m,i)=>'<a href="#'+m.id+'" class="'+(m.id===cur?"on":"")+'"><span class="n">'+(i+1)+'</span>'+m.t+(done[m.id]?'<span class="c">✓</span>':'')+'</a>').join("");
+  $("#pt").textContent=cnt()+" of "+D.length+" modules complete";$("#pb").style.width=cnt()/D.length*100+"%";
+}
+function codeBox(t){const w=document.createElement("div");w.className="pre";const p=document.createElement("pre");p.textContent=t;const b=document.createElement("button");b.className="cp";b.textContent="Copy Code";b.onclick=function(){
+  const ok=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent="Copy Code",1500)};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  function fb(){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}};
+  w.append(p,b);return w}
+function toggler(label,body){const b=document.createElement("button");b.className="b";b.textContent="Show "+label;b.setAttribute("aria-expanded","false");b.onclick=function(){const s=body.classList.toggle("show");b.textContent=(s?"Hide ":"Show ")+label;b.setAttribute("aria-expanded",s)};return b}
+function sec(title){const s=document.createElement("section");s.innerHTML="<h2>"+title+"</h2>";return s}
+function lesson(i){
+  const m=D[i];main.innerHTML="";
+  const h=document.createElement("div");h.innerHTML='<span class="tag">Module '+(i+1)+' of '+D.length+'</span><h1>'+m.t+'</h1>';main.append(h);
+  const o=sec("Overview");o.insertAdjacentHTML("beforeend","<p>"+m.ov+"</p>");main.append(o);
+  const e=sec("Example");e.append(codeBox(m.code));const out=document.createElement("div");out.className="out";out.innerHTML="<span>Expected output</span>";out.append(document.createTextNode(m.out));e.append(out);main.append(e);
+  const p=sec("Practice questions");m.qs.forEach((q,j)=>{const d=document.createElement("div");d.className="q";d.innerHTML="<b>Q"+(j+1)+".</b> ";d.append(document.createTextNode(q[0]));const r=document.createElement("div");r.className="rev";const a=document.createElement("div");a.className="a";if(/[;{}()]/.test(q[1])&&q[1].length>12){const c=document.createElement("code");c.textContent=q[1];a.append(c)}else a.textContent=q[1];r.append(a);d.append(toggler("solution",r),r);p.append(d)});main.append(p);
+  const c=sec("Module challenge");const t=document.createElement("p");t.textContent=m.ch[0];c.append(t);
+  const hn=document.createElement("div");hn.className="rev";const hi=document.createElement("div");hi.className="hint";hi.textContent="Hint: "+m.ch[1];hn.append(hi);
+  const so=document.createElement("div");so.className="rev";so.append(codeBox(m.ch[2]));
+  c.append(toggler("hint",hn),toggler("solution",so),hn,so);main.append(c);
+  const f=document.createElement("div");f.className="foot";const b=document.createElement("button");
+  const upd=()=>{b.className="done"+(done[m.id]?" is":"");b.textContent=done[m.id]?"✓ Completed (click to undo)":"Mark module complete"};upd();
+  b.onclick=()=>{done[m.id]=!done[m.id];if(!done[m.id])delete done[m.id];save();upd();nav(m.id)};
+  const nv=document.createElement("div");nv.className="nv";
+  if(i>0)nv.innerHTML+='<a href="#'+D[i-1].id+'">← '+D[i-1].t+'</a>';
+  if(i<D.length-1)nv.innerHTML+='<a href="#'+D[i+1].id+'">'+D[i+1].t+' →</a>';
+  f.append(b,nv);main.append(f);nav(m.id);
+}
+function roadmap(){
+  main.innerHTML='<span class="tag">Phase 1</span><h1>JS Tutorial: your roadmap</h1><p class="phase">31 modules, taught in order. Each one has an overview, an example, practice questions and a small challenge.</p><section><h2>How to use these notes</h2><p>Read the overview, run the example in your browser console (F12), try the questions before opening the solutions, then finish the challenge. Mark the module complete and move on. Your progress is saved in this browser.</p></section><div class="grid">'+D.map((m,i)=>'<a href="#'+m.id+'"><span class="n">'+(i+1)+'</span>'+m.t+(done[m.id]?'<span class="c">✓</span>':'')+'</a>').join("")+'</div><div class="foot"><div class="nv" style="margin:0"><a href="#'+D[0].id+'">Start with JS Home →</a></div></div>';
+  nav("roadmap");
+}
+function route(){
+  const id=location.hash.slice(1),i=D.findIndex(m=>m.id===id);
+  if(i>=0)lesson(i);else roadmap();
+  side.classList.remove("open");window.scrollTo(0,0);
+}
+$("#mb").onclick=()=>side.classList.toggle("open");
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
