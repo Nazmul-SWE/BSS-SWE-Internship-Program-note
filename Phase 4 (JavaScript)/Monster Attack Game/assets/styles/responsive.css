@@ -1,0 +1,105 @@
+/* Responsive layer for Monster Killer. Load after app.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Keeps content clear of phone notches and home indicators */
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+#health-levels,
+#controls {
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  margin: 1rem auto;
+}
+
+#health-levels {
+  padding: clamp(0.75rem, 4vw, 1.5rem);
+  text-align: center;
+}
+
+#health-levels h2 {
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+#bonus-life {
+  display: inline-block;
+  margin-left: 0.5rem;
+}
+
+#monster-health,
+#player-health {
+  display: block;
+  width: 100%;
+  height: clamp(1.25rem, 5vw, 2rem);
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+#controls button {
+  min-height: 48px; /* comfortable touch target */
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation; /* prevents double-tap zoom while attacking */
+}
+
+/* Phones: 2 x 2 button grid */
+@media (max-width: 600px) {
+  #controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #controls button {
+    width: 100%;
+  }
+}
+
+/* Very narrow screens: one button per row */
+@media (max-width: 340px) {
+  #controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones in landscape: tighten vertical spacing so everything fits */
+@media (orientation: landscape) and (max-height: 500px) {
+  #health-levels,
+  #controls {
+    margin: 0.5rem auto;
+  }
+
+  #health-levels {
+    padding: 0.5rem 1rem;
+  }
+
+  #health-levels h2 {
+    margin: 0.25rem 0;
+    font-size: 1rem;
+  }
+
+  #controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #controls button {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
