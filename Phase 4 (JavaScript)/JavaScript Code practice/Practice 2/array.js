@@ -103,3 +103,6 @@ myChildren2; // ["Cecilie", "Lone", "Robin", "Morgan", "Emil", "Tobias", "Linus"
 const fruits4 = ["Banana", "Orange", "Lemon", "Apple", "Mango"];
 const citrus = fruits4.slice(1, 3); // creates a new array with elements from index 1 to index 3 (not included)
 citrus; // ["Orange", "Lemon"]
+
+
+    
