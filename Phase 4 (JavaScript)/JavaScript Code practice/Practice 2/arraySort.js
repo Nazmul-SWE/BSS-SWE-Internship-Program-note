@@ -1,4 +1,4 @@
-// Sort array
+// Sort array:
 const fruits = ["Banana", "Orange", "Apple", "Mango"];
 fruits; // ["Banana", "Orange", "Apple", "Mango"]
 fruits.sort(); // ["Apple", "Banana", "Mango", "Orange"]
