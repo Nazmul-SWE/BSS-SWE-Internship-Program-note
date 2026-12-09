@@ -57,3 +57,49 @@ Array.isArray(person2); // true
 fruits.toString(); // "Banana,Orange,Apple,Mango"
 typeof fruits; // object
 typeof fruits.toString(); // string
+
+// Joining Array Elements
+fruits.join(" * "); // "Banana * Orange * Apple * Mango"
+console.log(fruits); // ["Banana", "Orange", "Apple", "Mango"]
+
+// Popping and Pushing
+const fruits1 = ["Banana", "Orange", "Apple", "Mango"];
+const poppedFruit = fruits1.pop(); // removes the last element ("Mango") from fruits1
+const pushedFruit = fruits1.push("Kiwi"); // adds a new element ("Kiwi") to fruits1
+fruits1; // ["Banana", "Orange", "Apple", "Kiwi"]
+
+
+// Shipting and Unshifting
+const fruits2 = ["Banana", "Orange", "Apple", "Mango"];
+const shiftedFruit = fruits2.shift(); // removes the first element ("Banana") from fruits2
+const unshiftedFruit = fruits2.unshift("Lemon"); // adds a new element ("Lemon") to fruits2
+fruits2; // ["Lemon", "Orange", "Apple", "Mango"]
+
+// Deleting Array Elements
+const fruits3 = ["Banana", "Orange", "Apple", "Mango"];
+delete fruits3[0]; // removes the first element ("Banana") from fruits3
+fruits3; // [empty, "Orange", "Apple", "Mango"]
+
+
+
+// Merging (Concatenating) Arrays
+// concat two arrays
+const myGirls = ["Cecilie", "Lone"];
+const myBoys = ["Emil", "Tobias", "Linus"];
+const myChildren = myGirls.concat(myBoys); // creates a new array with elements from both myGirls and myBoys
+myChildren; // ["Cecilie", "Lone", "Emil", "Tobias", "Linus"]
+
+// concat three arrays
+const arr1 = ["Cecilie", "Lone"];
+const arr2 = ["Emil", "Tobias", "Linus"];
+const arr3 = ["Robin", "Morgan"];
+const myChildren1 = arr1.concat(arr2, arr3); // creates a new array with elements from arr1, arr2, and arr3
+myChildren1; // ["Cecilie", "Lone", "Emil", "Tobias", "Linus", "Robin", "Morgan"]
+const myChildren2 = arr1.concat(arr3 , arr2); // creates a new array with elements from arr1, arr3, and arr2
+myChildren2; // ["Cecilie", "Lone", "Robin", "Morgan", "Emil", "Tobias", "Linus"]
+
+
+// Slicing an Array
+const fruits4 = ["Banana", "Orange", "Lemon", "Apple", "Mango"];
+const citrus = fruits4.slice(1, 3); // creates a new array with elements from index 1 to index 3 (not included)
+citrus; // ["Orange", "Lemon"]
