@@ -31,7 +31,7 @@ Student.prototype.introduce = function () {
 showConstructorResult(student1.introduce());
 
 
-// Problem 3: Create a simple Book constructor.
+// Problem 3: Create a Book constructor.
 function Book(title, author, price) {
     this.title = title;
     this.author = author;
@@ -45,19 +45,3 @@ Book.prototype.getDetails = function () {
 const myBook = new Book("JavaScript Basics", "John", 450);
 showConstructorResult(myBook.getDetails());
 
-
-// Problem 4: Check whether an object has its own property.
-showConstructorResult(
-    "Does student1 have its own name property? " +
-    student1.hasOwnProperty("name")
-);
-
-showConstructorResult(
-    "Does student1 have its own introduce method? " +
-    student1.hasOwnProperty("introduce")
-);
-
-
-// Problem 5: Use instanceof to check the object type.
-showConstructorResult("student1 is a Student: " + (student1 instanceof Student));
-showConstructorResult("myBook is a Book: " + (myBook instanceof Book));
