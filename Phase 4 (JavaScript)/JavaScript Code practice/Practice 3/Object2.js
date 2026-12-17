@@ -13,7 +13,7 @@ console.log(student.age);
 
 // 2. Adding, Updating and Deleting Properties
 // Add a new property
-student.email = "nazmul@gmail.com";
+student.email = "nazmulmriha680@gmail.com";
 // Update an existing property
 student.age = 25;
 // Remove a property

@@ -24,7 +24,7 @@ x.age = 10;
 // We can add another property outside the object
 person1.country = "Bangladesh";
 console.log(person1);
-console.log;
+
 // for in loop
 let text = "";
 for (let x in person1) {

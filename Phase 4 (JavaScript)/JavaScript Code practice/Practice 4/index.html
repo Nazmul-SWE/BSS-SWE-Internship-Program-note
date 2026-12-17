@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            background: #f4f6f8;
+            color: #252b33;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #626b75;
+            margin-top: 0;
+        }
+
+        section {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border: 1px solid #e1e5e9;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        button {
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 5px 5px 5px 0;
+            background: #2457a7;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173f7d;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #cbd2da;
+            border-radius: 6px;
+            max-width: 100%;
+        }
+
+        .highlight {
+            background: #fff1b8;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        #task-list li {
+            width: fit-content;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+
+        .hint {
+            color: #6b737c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>JavaScript Practice</h1>
+        <p class="intro">Basic practice for constructor functions, classes, DOM and events.</p>
+
+        <section>
+            <h2>11 - Constructor Functions & Prototypes</h2>
+            <div id="constructor-output"></div>
+        </section>
+
+        <section>
+            <h2>12 - Practice OOP & Classes</h2>
+            <div id="class-output"></div>
+        </section>
+
+        <section>
+            <h2>13 & 14 - DOM, Browser APIs & Events</h2>
+
+            <p id="message">This is the original text.</p>
+            <button id="change-text">Change Text</button>
+            <button id="change-color">Toggle Highlight</button>
+
+            <hr>
+
+            <h3>My Task List</h3>
+            <form id="task-form">
+                <input id="task-input" type="text" placeholder="Write a task">
+                <button type="submit">Add Task</button>
+            </form>
+            <ul id="task-list"></ul>
+            <p class="hint">Tip: Click a task to remove it.</p>
+
+            <hr>
+            <p id="current-date"></p>
+            <p id="page-info"></p>
+        </section>
+    </main>
+
+    <script src="constructor-prototype.js"></script>
+    <script src="classes.js"></script>
+    <script src="dom-events.js"></script>
+</body>
+
+</html>
